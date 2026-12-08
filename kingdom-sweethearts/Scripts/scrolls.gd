@@ -10,6 +10,10 @@ var scroll_2
 @onready var opened_scroll_2 = $"CanvasLayer/Opened Scroll/Text 2"
 @onready var tied_scroll_1 = $"CanvasLayer/Tied Scroll 1"
 @onready var tied_scroll_2 = $"CanvasLayer/Tied Scroll 2"
+@onready var character_1: Sprite2D = $"CanvasLayer/Characters & Crests/Character 1"
+@onready var crest_1: Sprite2D = $"CanvasLayer/Characters & Crests/Crest 1"
+@onready var character_2: Sprite2D = $"CanvasLayer/Characters & Crests/Character 2"
+@onready var crest_2: Sprite2D = $"CanvasLayer/Characters & Crests/Crest 2"
 
 @onready var scroll_sfx = preload("res://Audio/Sound/Scroll Unfurl.wav")
 @onready var coin_sparkle_sfx = preload("res://Audio/Sound/Coin Sparkle.wav")
@@ -27,6 +31,10 @@ var stop_text_animation = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	character_1.hide()
+	crest_1.hide()
+	character_2.hide()
+	crest_2.hide()
 	GlobalAudio.play_music(home_bgm)
 	load_level()
 	
@@ -119,17 +127,25 @@ func _type_scroll_text() -> void:
 	if scroll_1_pressed:
 		opened_scroll_2.hide()
 		opened_scroll_1.show()
+		character_1.show()
+		crest_1.show()
 		
 		while opened_scroll_1.visible_characters < opened_scroll_1.text.length() && stop_text_animation == false:
 			opened_scroll_1.visible_characters += 1
+			character_1.texture = level_number.scrolls[0].character_sprite
+			crest_1.texture = level_number.scrolls[0].character_crest
 			await get_tree().create_timer(0.03).timeout
 		
 	if scroll_2_pressed:
 		opened_scroll_1.hide()
 		opened_scroll_2.show()
+		character_2.show()
+		crest_2.show()
 		
 		while opened_scroll_2.visible_characters < opened_scroll_2.text.length() && stop_text_animation == false:
 			opened_scroll_2.visible_characters += 1
+			character_2.texture = level_number.scrolls[1].character_sprite
+			crest_2.texture = level_number.scrolls[1].character_crest
 			await get_tree().create_timer(0.03).timeout
 		
 	await get_tree().create_timer(0.5).timeout
@@ -158,12 +174,16 @@ func _on_ribbon_arrow_pressed() -> void:
 			tied_scroll_2.show()
 			$"CanvasLayer/Opened Scroll/Ribbon Arrow".hide()
 			opened_scroll_1.hide()
+			character_1.hide()
+			crest_1.hide()
 			_on_tied_scroll_2_pressed()
 		elif scroll_2_pressed:
 			scroll_2_pressed = false
 			tied_scroll_1.show()
 			$"CanvasLayer/Opened Scroll/Ribbon Arrow".hide()
 			opened_scroll_2.hide()
+			character_2.hide()
+			crest_2.hide()
 			_on_tied_scroll_1_pressed()
 	else:
 		get_tree().change_scene_to_file("res://Scenes/Locations/home_desk.tscn")

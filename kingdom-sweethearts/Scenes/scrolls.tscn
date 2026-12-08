@@ -168,6 +168,26 @@ offset_bottom = 640.0
 scale = Vector2(1.2568711, 1.2568711)
 action_mode = 0
 
+[node name="Characters & Crests" type="Node2D" parent="CanvasLayer" unique_id=1355477229]
+
+[node name="Character 1" type="Sprite2D" parent="CanvasLayer/Characters & Crests" unique_id=406392223]
+position = Vector2(400, 443)
+scale = Vector2(0.35, 0.35)
+flip_h = true
+
+[node name="Crest 1" type="Sprite2D" parent="CanvasLayer/Characters & Crests" unique_id=2116491245]
+position = Vector2(370, 753)
+scale = Vector2(0.4, 0.4)
+flip_h = true
+
+[node name="Character 2" type="Sprite2D" parent="CanvasLayer/Characters & Crests" unique_id=341729044]
+position = Vector2(1520, 443)
+scale = Vector2(0.35, 0.35)
+
+[node name="Crest 2" type="Sprite2D" parent="CanvasLayer/Characters & Crests" unique_id=1017569676]
+position = Vector2(1550, 753)
+scale = Vector2(0.4, 0.4)
+
 [node name="Pause Screen" parent="CanvasLayer" unique_id=1599019131 instance=ExtResource("8_pu1om")]
 visible = false
 

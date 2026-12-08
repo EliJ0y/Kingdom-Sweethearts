@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="ScrollsResource" format=3 uid="uid://5dyfbn4bps6n"]
 
 [ext_resource type="FontFile" uid="uid://c8y2r24xmpp4g" path="res://Fonts/Poppins-ExtraLight.ttf" id="1_6q470"]
+[ext_resource type="Texture2D" uid="uid://wgtso5io2bvg" path="res://Graphics/Crests/Philsopoll Crest.png" id="1_allu8"]
+[ext_resource type="Texture2D" uid="uid://dhdy3linjwd2c" path="res://Graphics/Characters/Izzy Idle.PNG" id="2_6iq1t"]
 [ext_resource type="Script" uid="uid://b8ely3pohkd0v" path="res://Scripts/Resource Scripts/scrolls_resource.gd" id="2_nty7a"]
 [ext_resource type="Texture2D" uid="uid://cfq4p0a451p5j" path="res://Graphics/Scrolls/Izzy Scroll.png" id="3_6q470"]
 
@@ -11,4 +13,6 @@ lines = Array[String](["Salutations from Izzy Phillos, the heir of Philsopoll.",
 font = ExtResource("1_6q470")
 font_size = 28
 scroll_coins = 30
+character_sprite = ExtResource("2_6iq1t")
+character_crest = ExtResource("1_allu8")
 metadata/_custom_type_script = "uid://b8ely3pohkd0v"

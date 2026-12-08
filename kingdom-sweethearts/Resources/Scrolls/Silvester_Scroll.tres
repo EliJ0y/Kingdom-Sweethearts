@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b8ely3pohkd0v" path="res://Scripts/Resource Scripts/scrolls_resource.gd" id="1_aqj1x"]
 [ext_resource type="FontFile" uid="uid://bs002ap7afjl8" path="res://Fonts/Niconne-Regular.ttf" id="1_vc8kh"]
+[ext_resource type="Texture2D" uid="uid://c4po5gi262r6e" path="res://Graphics/Crests/Oceirea Crest.png" id="1_yv352"]
+[ext_resource type="Texture2D" uid="uid://bslct3k0crj1q" path="res://Graphics/Characters/Silvester Idle.png" id="2_5d44o"]
 [ext_resource type="Texture2D" uid="uid://c14fsgaj0us5j" path="res://Graphics/Scrolls/Silvester Scroll.png" id="3_vc8kh"]
 
 [resource]
@@ -11,4 +13,6 @@ lines = Array[String](["Hail and well met from Oceirea!", "I am Duke Silvester, 
 font = ExtResource("1_vc8kh")
 font_size = 36
 scroll_coins = 30
+character_sprite = ExtResource("2_5d44o")
+character_crest = ExtResource("1_yv352")
 metadata/_custom_type_script = "uid://b8ely3pohkd0v"

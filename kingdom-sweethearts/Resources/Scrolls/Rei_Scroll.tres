@@ -1,7 +1,9 @@
 [gd_resource type="Resource" script_class="ScrollsResource" format=3 uid="uid://bfe33mnnqdtt6"]
 
+[ext_resource type="Texture2D" uid="uid://b2hrp64h7cdg2" path="res://Graphics/Crests/Vigoust Crest.png" id="1_clpjw"]
 [ext_resource type="FontFile" uid="uid://bwq63v8p14i66" path="res://Fonts/DroidSerif-Bold.ttf" id="1_jg2ef"]
 [ext_resource type="Script" uid="uid://b8ely3pohkd0v" path="res://Scripts/Resource Scripts/scrolls_resource.gd" id="2_0aj7n"]
+[ext_resource type="Texture2D" uid="uid://duf7edxtw4ntw" path="res://Graphics/Characters/Rei Idle.PNG" id="2_c3hv5"]
 [ext_resource type="Texture2D" uid="uid://bh5ptsk233oem" path="res://Graphics/Scrolls/Rei Scroll.png" id="3_jg2ef"]
 
 [resource]
@@ -11,4 +13,6 @@ lines = Array[String](["Greetings from Princess Rei of the territory of Vigoust.
 font = ExtResource("1_jg2ef")
 font_size = 30
 scroll_coins = 40
+character_sprite = ExtResource("2_c3hv5")
+character_crest = ExtResource("1_clpjw")
 metadata/_custom_type_script = "uid://b8ely3pohkd0v"
