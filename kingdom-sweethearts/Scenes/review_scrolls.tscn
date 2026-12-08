@@ -103,4 +103,26 @@ text = "Finish Reading"
 [node name="Pause Screen" parent="CanvasLayer" unique_id=1599019131 instance=ExtResource("5_ctw6k")]
 visible = false
 
+[node name="Characters & Crests" type="Node2D" parent="CanvasLayer" unique_id=381915402]
+
+[node name="Character 1" type="Sprite2D" parent="CanvasLayer/Characters & Crests" unique_id=970347622]
+position = Vector2(400, 443)
+scale = Vector2(0.35, 0.35)
+flip_h = true
+
+[node name="Crest 1" type="Sprite2D" parent="CanvasLayer/Characters & Crests" unique_id=1141100462]
+position = Vector2(370, 753)
+scale = Vector2(0.4, 0.4)
+flip_h = true
+
+[node name="Character 2" type="Sprite2D" parent="CanvasLayer/Characters & Crests" unique_id=792181234]
+visible = false
+position = Vector2(1520, 443)
+scale = Vector2(0.35, 0.35)
+
+[node name="Crest 2" type="Sprite2D" parent="CanvasLayer/Characters & Crests" unique_id=1598176380]
+visible = false
+position = Vector2(1550, 753)
+scale = Vector2(0.4, 0.4)
+
 [connection signal="pressed" from="CanvasLayer/Opened Scroll/Ribbon Arrow" to="." method="_on_ribbon_arrow_pressed"]

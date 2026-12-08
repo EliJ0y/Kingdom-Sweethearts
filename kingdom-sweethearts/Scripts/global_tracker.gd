@@ -1,7 +1,7 @@
 extends Node
 
 var new_game = true
-var current_level = 1
+var current_level = 3
 var unread_scrolls = true
 
 var levels = [preload("res://Resources/Levels/Level_1.tres"), 
@@ -49,3 +49,13 @@ func get_date_ending() -> String:
 		return "friendship_ending"
 	else:
 		return "love_ending"
+
+func reset_game():
+	new_game = true
+	current_level = 1
+	unread_scrolls = true
+	total_coins = 0
+	scroll_count = 0
+	gazebo_first_visit = true
+	is_scrolls_open = false
+	reset_date_tiers()
