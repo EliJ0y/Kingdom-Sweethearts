@@ -76,7 +76,7 @@ func open_scroll_1() -> void:
 	await get_tree().create_timer(0.2).timeout
 	tied_scroll_1.hide()
 	$"CanvasLayer/Opened Scroll".show()
-	scroll_coins = 40
+	scroll_coins = level_number.scrolls[0].scroll_coins
 	_coins_appear()
 
 
@@ -95,7 +95,7 @@ func open_scroll_2() -> void:
 	await get_tree().create_timer(0.2).timeout
 	tied_scroll_2.hide()
 	$"CanvasLayer/Opened Scroll".show()
-	scroll_coins = 40
+	scroll_coins = level_number.scrolls[1].scroll_coins
 	_coins_appear()
 
 
@@ -103,7 +103,7 @@ func _coins_appear() -> void:
 	GlobalAudio.play_fx(coin_sparkle_sfx, 5)
 	GlobalTracker.total_coins += scroll_coins
 	var coinsappeartween = create_tween()
-	coinsappeartween.tween_property($"CanvasLayer/Opened Scroll/Coins Sparkle", "scale", Vector2(5, 5), 0.5)
+	coinsappeartween.tween_property($"CanvasLayer/Opened Scroll/Coins Sparkle", "scale", Vector2(4.5, 4.5), 0.5)
 	coinsappeartween.tween_callback(_coins_update)
 	await get_tree().create_timer(1.2).timeout
 	

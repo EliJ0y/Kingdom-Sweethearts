@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://1kgrjquo27ms"
+path="res://.godot/imported/Vase Clink.wav-786ac8c41e0637264200b7896d5dd1ab.sample"
+
+[deps]
+
+source_file="res://Audio/Sound/Vase Clink.wav"
+dest_files=["res://.godot/imported/Vase Clink.wav-786ac8c41e0637264200b7896d5dd1ab.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

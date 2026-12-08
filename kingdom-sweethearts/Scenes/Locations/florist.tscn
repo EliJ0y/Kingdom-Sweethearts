@@ -18,7 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://cm6i7vcbypte4" path="res://Scenes/navigation.tscn" id="15_owt8k"]
 [ext_resource type="PackedScene" uid="uid://37tq3gi8sclw" path="res://Scenes/UI Screens/pause_screen.tscn" id="16_kkk57"]
 [ext_resource type="AudioStream" uid="uid://3o8i5ikxu7qn" path="res://Audio/Sound/Coin Purchase.wav" id="18_2hyel"]
-[ext_resource type="AudioStream" uid="uid://djdxpqqesdv4f" path="res://Audio/Sound/Flower Rustle.wav" id="18_q6fcg"]
+[ext_resource type="AudioStream" uid="uid://1kgrjquo27ms" path="res://Audio/Sound/Vase Clink.wav" id="18_q6fcg"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g0vu2"]
 
@@ -202,9 +202,8 @@ theme_override_font_sizes/font_size = 100
 [node name="Pause Screen" parent="CanvasLayer" unique_id=1599019131 instance=ExtResource("16_kkk57")]
 visible = false
 
-[node name="Flower Rustle SFX" type="AudioStreamPlayer2D" parent="." unique_id=80006495]
+[node name="Vase Clink SFX" type="AudioStreamPlayer2D" parent="." unique_id=80006495]
 stream = ExtResource("18_q6fcg")
-volume_db = 12.612
 bus = &"Sound"
 
 [node name="Coin Purchase SFX" type="AudioStreamPlayer2D" parent="." unique_id=127832669]

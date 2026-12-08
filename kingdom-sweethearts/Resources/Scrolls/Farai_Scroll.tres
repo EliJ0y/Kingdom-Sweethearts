@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ScrollsResource" format=3 uid="uid://bey4yaxxtgfsn"]
 
-[ext_resource type="FontFile" uid="uid://lh83l7mmkuti" path="res://Fonts/GrandHotel-Regular.ttf" id="1_4vyip"]
+[ext_resource type="FontFile" uid="uid://bme05kcchbqch" path="res://Fonts/LobsterTwo-Regular.ttf" id="1_4vyip"]
 [ext_resource type="Script" uid="uid://b8ely3pohkd0v" path="res://Scripts/Resource Scripts/scrolls_resource.gd" id="2_waajl"]
 [ext_resource type="Texture2D" uid="uid://dd5c38pssf4xg" path="res://Graphics/Scrolls/Farai Scroll.png" id="3_4vyip"]
 
@@ -9,5 +9,6 @@ script = ExtResource("2_waajl")
 texturebutton = ExtResource("3_4vyip")
 lines = Array[String](["Good day! I am Royal Farai.", "My life is soon to be filled with more magic as I will meet Princess Rei in but four days!", "I understand she will serve in Vigoust’s military, and request your help in obtaining letter-writing materials. If we manage to hit it off, I want to show her my commitment for keeping in contact.", "Here’s hoping it goes splendid!"])
 font = ExtResource("1_4vyip")
-font_size = 36
+font_size = 37
+scroll_coins = 40
 metadata/_custom_type_script = "uid://b8ely3pohkd0v"

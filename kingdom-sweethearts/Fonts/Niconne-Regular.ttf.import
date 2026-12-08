@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://lh83l7mmkuti"
-path="res://.godot/imported/GrandHotel-Regular.ttf-c4b660a90a011aea1e14c161c8133f95.fontdata"
+uid="uid://bs002ap7afjl8"
+path="res://.godot/imported/Niconne-Regular.ttf-b59b0381bdc27f0c2fa0e210244ea5e2.fontdata"
 
 [deps]
 
-source_file="res://Fonts/GrandHotel-Regular.ttf"
-dest_files=["res://.godot/imported/GrandHotel-Regular.ttf-c4b660a90a011aea1e14c161c8133f95.fontdata"]
+source_file="res://Fonts/Niconne-Regular.ttf"
+dest_files=["res://.godot/imported/Niconne-Regular.ttf-b59b0381bdc27f0c2fa0e210244ea5e2.fontdata"]
 
 [params]
 

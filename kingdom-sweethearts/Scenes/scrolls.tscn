@@ -54,12 +54,12 @@ metadata/_edit_use_anchors_ = true
 [node name="Opened Scroll" type="Sprite2D" parent="CanvasLayer" unique_id=627563621]
 visible = false
 position = Vector2(960, 540)
-scale = Vector2(1.1, 1.1)
+scale = Vector2(1.4, 1.4)
 texture = ExtResource("4_qmqk0")
 
 [node name="Coins Sparkle" type="Sprite2D" parent="CanvasLayer/Opened Scroll" unique_id=1378459203]
 position = Vector2(8.461548, -4.615387)
-scale = Vector2(1.2159002, 0.8875767)
+scale = Vector2(1, 0.727)
 texture = ExtResource("4_pu1om")
 
 [node name="Coins" type="Sprite2D" parent="CanvasLayer/Opened Scroll/Coins Sparkle" unique_id=425604575]
