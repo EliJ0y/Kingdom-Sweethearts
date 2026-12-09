@@ -24,3 +24,12 @@ layout_mode = 2
 
 [node name="Item Display" type="Sprite2D" parent="CenterContainer/Panel" unique_id=1685199908]
 scale = Vector2(0.35, 0.35)
+
+[node name="Amount" type="Label" parent="CenterContainer/Panel" unique_id=531810276]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 22.0
+offset_right = 48.0
+offset_bottom = 45.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 2

@@ -160,9 +160,9 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_c0oai")
 
 [node name="Colour 2" type="Button" parent="CanvasLayer/Shop Panel" unique_id=900474988]
 visible = false
-offset_left = 420.0
+offset_left = 527.0
 offset_top = 285.0
-offset_right = 500.0
+offset_right = 607.0
 offset_bottom = 322.0
 theme_override_colors/font_color = Color(0.4, 0.14117648, 0, 1)
 theme_override_fonts/font = ExtResource("12_cli3s")
@@ -173,9 +173,9 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_c0oai")
 
 [node name="Colour 3" type="Button" parent="CanvasLayer/Shop Panel" unique_id=1402359635]
 visible = false
-offset_left = 420.0
+offset_left = 633.0
 offset_top = 285.0
-offset_right = 500.0
+offset_right = 713.0
 offset_bottom = 322.0
 theme_override_colors/font_color = Color(0.4, 0.14117648, 0, 1)
 theme_override_fonts/font = ExtResource("12_cli3s")
@@ -195,6 +195,18 @@ theme_override_fonts/font = ExtResource("12_cli3s")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxEmpty_g0vu2")
 text = "Not Enough Coins!"
+
+[node name="Not Enough Space" type="Label" parent="CanvasLayer/Shop Panel" unique_id=1269396944]
+visible = false
+offset_left = 430.0
+offset_top = 285.0
+offset_right = 657.0
+offset_bottom = 322.0
+theme_override_colors/font_color = Color(0.4, 0.14117648, 0, 1)
+theme_override_fonts/font = ExtResource("12_cli3s")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxEmpty_g0vu2")
+text = "Not Enough Space!"
 
 [node name="Confirm" type="Button" parent="CanvasLayer/Shop Panel" unique_id=1643157335]
 visible = false

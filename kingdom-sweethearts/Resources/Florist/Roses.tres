@@ -1,12 +1,15 @@
 [gd_resource type="Resource" script_class="ShopsResource" format=3 uid="uid://ca1bqx3qv4ng3"]
 
 [ext_resource type="Script" uid="uid://s28xadn5y5j3" path="res://Scripts/Resource Scripts/shops_resource.gd" id="1_mfdlo"]
-[ext_resource type="Texture2D" uid="uid://ch644ycpyf0vf" path="res://Graphics/Florist/Roses.png" id="2_6v0bk"]
+[ext_resource type="Texture2D" uid="uid://db8cgii3nqniy" path="res://Graphics/Florist/Flower Stalks/Rose (Red).png" id="1_nxhjr"]
+[ext_resource type="Texture2D" uid="uid://bs5j8slv8vc5q" path="res://Graphics/Florist/Flower Stalks/Rose (Yellow).png" id="2_j1vhc"]
+[ext_resource type="Texture2D" uid="uid://chci0vgg8kpn0" path="res://Graphics/Florist/Flower Stalks/Rose (Blue).png" id="3_ho5vo"]
 
 [resource]
 script = ExtResource("1_mfdlo")
 description = "Roses. Iconic symbols of love, cultivated in a variety of  colours to show different types of love."
-price = "25G"
-texture = ExtResource("2_6v0bk")
+price = "15G"
 item_type = 3
+flower_textures = Array[Texture2D]([ExtResource("1_nxhjr"), ExtResource("2_j1vhc"), ExtResource("3_ho5vo")])
+flower_colours = Array[String](["Red", "Yellow", "Blue"])
 metadata/_custom_type_script = "uid://s28xadn5y5j3"
