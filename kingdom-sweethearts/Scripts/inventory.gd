@@ -16,9 +16,9 @@ func _ready() -> void:
 func update_slots(): 
 	for i in range(slots_list.size()):
 		if i < player_inventory.inventory.size():
-			slots_list[i].update_item(player_inventory.inventory[i])
+			slots_list[i].update_item(player_inventory.inventory[i], player_inventory.item_count[i])
 		else:
-			slots_list[i].update_item(null)
+			slots_list[i].update_item(null, 0)
 
 func on_slot_item_pressed(item: ShopsResource, slot_index):
 	if item == null:

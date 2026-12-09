@@ -96,6 +96,7 @@ func _on_back_pressed() -> void:
 		$"CanvasLayer/Shop Panel".hide()
 	else:
 		in_confirm_stage = false
+		price.text = selected_item.price
 		$"CanvasLayer/Shop Panel/Colour 1".hide()
 		$"CanvasLayer/Shop Panel/Colour 2".hide()
 		$"CanvasLayer/Shop Panel/Colour 3".hide()
@@ -135,7 +136,15 @@ func _on_buy_2_stalks_pressed() -> void:
 		$"CanvasLayer/Shop Panel/Buy 1 Stalk".hide()
 		$"CanvasLayer/Shop Panel/Buy 2 Stalks".hide()
 		$"CanvasLayer/Shop Panel/Buy 5 Stalks".hide()
-		$"CanvasLayer/Shop Panel/Confirm".show()
+		if multicoloured_flowers:
+			$"CanvasLayer/Shop Panel/Colour 1".show()
+			$"CanvasLayer/Shop Panel/Colour 1".text = selected_item.flower_colours[0]
+			$"CanvasLayer/Shop Panel/Colour 2".show()
+			$"CanvasLayer/Shop Panel/Colour 2".text = selected_item.flower_colours[1]
+			$"CanvasLayer/Shop Panel/Colour 3".show()
+			$"CanvasLayer/Shop Panel/Colour 3".text = selected_item.flower_colours[2]
+		else:
+			$"CanvasLayer/Shop Panel/Confirm".show()
 	else:
 		in_confirm_stage = true
 		$"CanvasLayer/Shop Panel/Buy 1 Stalk".hide()
@@ -151,7 +160,15 @@ func _on_buy_5_stalks_pressed() -> void:
 		$"CanvasLayer/Shop Panel/Buy 1 Stalk".hide()
 		$"CanvasLayer/Shop Panel/Buy 2 Stalks".hide()
 		$"CanvasLayer/Shop Panel/Buy 5 Stalks".hide()
-		$"CanvasLayer/Shop Panel/Confirm".show()
+		if multicoloured_flowers:
+			$"CanvasLayer/Shop Panel/Colour 1".show()
+			$"CanvasLayer/Shop Panel/Colour 1".text = selected_item.flower_colours[0]
+			$"CanvasLayer/Shop Panel/Colour 2".show()
+			$"CanvasLayer/Shop Panel/Colour 2".text = selected_item.flower_colours[1]
+			$"CanvasLayer/Shop Panel/Colour 3".show()
+			$"CanvasLayer/Shop Panel/Colour 3".text = selected_item.flower_colours[2]
+		else:
+			$"CanvasLayer/Shop Panel/Confirm".show()
 	else:
 		in_confirm_stage = true
 		$"CanvasLayer/Shop Panel/Buy 1 Stalk".hide()
@@ -184,8 +201,7 @@ func _on_confirm_pressed() -> void:
 	if GlobalTracker.player_inventory.inventory.size() < 8:
 		if number_of_stalks <= 8 - GlobalTracker.player_inventory.inventory.size():
 			GlobalAudio.play_fx(coin_fx, -25)
-			for stalk in number_of_stalks:
-				GlobalTracker.player_inventory.inventory.append(selected_item.duplicate())
+			GlobalTracker.update_inventory_item_count(selected_item, number_of_stalks)
 			GlobalTracker.total_coins -= (int(selected_item.price) * number_of_stalks)
 			reset_to_buy()
 			$"CanvasLayer/Shop Panel".hide()

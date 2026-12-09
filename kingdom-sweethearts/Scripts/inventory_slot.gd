@@ -2,26 +2,29 @@ extends Panel
 
 signal item_pressed(item: ShopsResource)
 
+@onready var player_inventory = preload("res://Resources/Player_Inventory.tres")
 @onready var slot_sprite: Sprite2D = $Slot
 @onready var item_display: Sprite2D = $"CenterContainer/Panel/Item Display"
 @onready var amount: Label = $CenterContainer/Panel/Amount
 
 var current_item: ShopsResource = null
 
-func update_item(item: ShopsResource):
+func update_item(item: ShopsResource, number_of_items: int):
 	current_item = item
 	
 	if !item:
 		item_display.visible = false
+	elif number_of_items == 0:
+		item_display.texture = null
+		amount.text = ""
 	else:
 		item_display.visible = true
 		if item.flower_textures.is_empty():
-			#if item_display.has(item):
-				#amount.text = "x" + (item_display.has(item)).count()
-			#else:
 			item_display.texture = item.texture
+			amount.text = "x" + str(number_of_items)
 		else:
 			item_display.texture = item.flower_textures[item.colour_index]
+			amount.text = "x" + str(number_of_items)
 
 func set_highlight(is_highlighted: bool):
 	if is_highlighted:

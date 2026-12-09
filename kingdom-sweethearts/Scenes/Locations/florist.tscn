@@ -186,9 +186,9 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_c0oai")
 
 [node name="Not Enough Coins" type="Label" parent="CanvasLayer/Shop Panel" unique_id=667110397]
 visible = false
-offset_left = 430.0
+offset_left = 473.0
 offset_top = 285.0
-offset_right = 657.0
+offset_right = 700.0
 offset_bottom = 322.0
 theme_override_colors/font_color = Color(0.4, 0.14117648, 0, 1)
 theme_override_fonts/font = ExtResource("12_cli3s")
@@ -198,9 +198,9 @@ text = "Not Enough Coins!"
 
 [node name="Not Enough Space" type="Label" parent="CanvasLayer/Shop Panel" unique_id=1269396944]
 visible = false
-offset_left = 430.0
+offset_left = 473.0
 offset_top = 285.0
-offset_right = 657.0
+offset_right = 701.0
 offset_bottom = 322.0
 theme_override_colors/font_color = Color(0.4, 0.14117648, 0, 1)
 theme_override_fonts/font = ExtResource("12_cli3s")

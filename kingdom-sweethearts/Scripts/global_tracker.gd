@@ -9,14 +9,25 @@ var levels = [preload("res://Resources/Levels/Level_1.tres"),
 			  preload("res://Resources/Levels/Level_3.tres")]
 
 var player_inventory = preload("res://Resources/Player_Inventory.tres")
-var total_coins = 0 
-var scroll_count = 0
+var total_coins = 100 
+var scroll_count = 2
 
 var gazebo_first_visit = true
 
 var is_scrolls_open = false
 
-var date_tiers:Array[int] = [-1, -1]
+var date_tiers: Array[int] = [-1, -1]
+
+func update_inventory_item_count(item: ShopsResource, number_of_items: int):
+	print(item)
+	print(player_inventory.inventory)
+	if player_inventory.inventory.has(item):
+		print("has")
+		var item_slot = player_inventory.inventory.find(item)
+		player_inventory.item_count[item_slot] += number_of_items
+	else:
+		player_inventory.item_count.append(number_of_items)
+		player_inventory.inventory.append(item)
 
 func get_current_level() -> LevelsResource:
 	return levels[current_level - 1]
