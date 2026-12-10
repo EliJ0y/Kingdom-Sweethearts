@@ -35,6 +35,7 @@ func _on_trilliums_pressed() -> void:
 	$"CanvasLayer/Shop Panel".show()
 	selected_item = trilliums
 	number_of_stalks = 1
+	multicoloured_flowers = false
 	update_shop_panel()
 
 func _on_lavenders_pressed() -> void:
@@ -42,6 +43,7 @@ func _on_lavenders_pressed() -> void:
 	$"CanvasLayer/Shop Panel".show()
 	selected_item = lavenders
 	number_of_stalks = 1
+	multicoloured_flowers = false
 	update_shop_panel()
 
 func _on_anemones_pressed() -> void:
@@ -49,6 +51,7 @@ func _on_anemones_pressed() -> void:
 	$"CanvasLayer/Shop Panel".show()
 	selected_item = anemones
 	number_of_stalks = 1
+	multicoloured_flowers = false
 	update_shop_panel()
 
 func _on_violets_pressed() -> void:
@@ -56,6 +59,7 @@ func _on_violets_pressed() -> void:
 	$"CanvasLayer/Shop Panel".show()
 	selected_item = violets
 	number_of_stalks = 1
+	multicoloured_flowers = false
 	update_shop_panel()
 
 func _on_roses_pressed() -> void:
@@ -71,6 +75,7 @@ func _on_pansies_pressed() -> void:
 	$"CanvasLayer/Shop Panel".show()
 	selected_item = pansies
 	number_of_stalks = 1
+	multicoloured_flowers = false
 	update_shop_panel()
 
 func _on_carnations_pressed() -> void:
@@ -78,6 +83,7 @@ func _on_carnations_pressed() -> void:
 	$"CanvasLayer/Shop Panel".show()
 	selected_item = carnations
 	number_of_stalks = 1
+	multicoloured_flowers = false
 	update_shop_panel()
 
 func _on_clematis_pressed() -> void:
@@ -85,12 +91,14 @@ func _on_clematis_pressed() -> void:
 	$"CanvasLayer/Shop Panel".show()
 	selected_item = clematis
 	number_of_stalks = 1
+	multicoloured_flowers = false
 	update_shop_panel()
 
 
 func _on_back_pressed() -> void:
 	reset_to_buy()
 	if !in_confirm_stage:
+		multicoloured_flowers = false
 		$"CanvasLayer/Shop Panel/Not Enough Coins".hide()
 		$"CanvasLayer/Shop Panel/Not Enough Space".hide()
 		$"CanvasLayer/Shop Panel".hide()
@@ -181,33 +189,32 @@ func _on_colour_1_pressed() -> void:
 	$"CanvasLayer/Shop Panel/Colour 2".hide()
 	$"CanvasLayer/Shop Panel/Colour 3".hide()
 	$"CanvasLayer/Shop Panel/Confirm".show()
-	selected_item.colour_index = 0
+	selected_item = GlobalTracker.rose_colours[0]
 
 func _on_colour_2_pressed() -> void:
 	$"CanvasLayer/Shop Panel/Colour 1".hide()
 	$"CanvasLayer/Shop Panel/Colour 2".hide()
 	$"CanvasLayer/Shop Panel/Colour 3".hide()
 	$"CanvasLayer/Shop Panel/Confirm".show()
-	selected_item.colour_index = 1
+	selected_item = GlobalTracker.rose_colours[1]
 
 func _on_colour_3_pressed() -> void:
 	$"CanvasLayer/Shop Panel/Colour 1".hide()
 	$"CanvasLayer/Shop Panel/Colour 2".hide()
 	$"CanvasLayer/Shop Panel/Colour 3".hide()
 	$"CanvasLayer/Shop Panel/Confirm".show()
-	selected_item.colour_index = 2
+	selected_item = GlobalTracker.rose_colours[2]
 
 func _on_confirm_pressed() -> void:
-	if GlobalTracker.player_inventory.inventory.size() < 8:
-		if number_of_stalks <= 8 - GlobalTracker.player_inventory.inventory.size():
-			GlobalAudio.play_fx(coin_fx, -25)
-			GlobalTracker.update_inventory_item_count(selected_item, number_of_stalks)
-			GlobalTracker.total_coins -= (int(selected_item.price) * number_of_stalks)
-			reset_to_buy()
-			$"CanvasLayer/Shop Panel".hide()
-		else:
-			$"CanvasLayer/Shop Panel/Confirm".hide()
-			$"CanvasLayer/Shop Panel/Not Enough Space".show()
+	if GlobalTracker.player_inventory.inventory.size() < 8 or GlobalTracker.player_inventory.inventory.has(selected_item):
+		GlobalAudio.play_fx(coin_fx, -25)
+		GlobalTracker.update_inventory_item_count(selected_item, number_of_stalks)
+		GlobalTracker.total_coins -= (int(selected_item.price) * number_of_stalks)
+		reset_to_buy()
+		$"CanvasLayer/Shop Panel".hide()
+	else:
+		$"CanvasLayer/Shop Panel/Confirm".hide()
+		$"CanvasLayer/Shop Panel/Not Enough Space".show()
 
 func reset_to_buy():
 	$"CanvasLayer/Shop Panel/Buy 1 Stalk".show()

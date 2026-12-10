@@ -18,6 +18,15 @@ var is_scrolls_open = false
 
 var date_tiers: Array[int] = [-1, -1]
 
+var rose_colours: Array[ShopsResource] = []
+
+func _ready() -> void:
+	var roses = preload("res://Resources/Florist/Roses.tres")
+	for i in range(roses.flower_colours.size()):
+		var colour: ShopsResource = roses.duplicate()
+		colour.colour_index = i
+		rose_colours.append(colour)
+
 func update_inventory_item_count(item: ShopsResource, number_of_items: int):
 	print(item)
 	print(player_inventory.inventory)
