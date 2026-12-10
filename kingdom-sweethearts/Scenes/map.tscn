@@ -20,43 +20,93 @@ centered = false
 
 [node name="Home Icon" type="TextureButton" parent="CanvasLayer" unique_id=51589049]
 offset_left = 145.0
-offset_top = 514.0
+offset_top = 485.00003
 offset_right = 423.0
-offset_bottom = 792.0
+offset_bottom = 763.0
 scale = Vector2(1.2, 1.2)
 texture_normal = ExtResource("3_w7jjh")
 
+[node name="Home" type="Label" parent="CanvasLayer/Home Icon" unique_id=1792347727]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 268.0
+offset_right = 217.0
+offset_bottom = 337.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+text = "Home"
+
 [node name="Craft Shop Icon" type="TextureButton" parent="CanvasLayer" unique_id=1487133905]
-offset_left = 488.0
-offset_top = 220.0
+offset_left = 488.00003
+offset_top = 191.0
 offset_right = 770.0
-offset_bottom = 449.0
+offset_bottom = 420.0
 scale = Vector2(1.105, 1.105)
 texture_normal = ExtResource("4_6q3n4")
 
+[node name="Craft Shop" type="Label" parent="CanvasLayer/Craft Shop Icon" unique_id=629894546]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 222.0
+offset_right = 272.0
+offset_bottom = 291.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+text = "Craft Shop"
+
 [node name="Gazebo Icon" type="TextureButton" parent="CanvasLayer" unique_id=1974336633]
 offset_left = 1410.0
-offset_top = 360.0
+offset_top = 341.0
 offset_right = 1743.0
-offset_bottom = 643.0
+offset_bottom = 624.0
 scale = Vector2(1.2, 1.2)
 texture_normal = ExtResource("5_6q3n4")
 
+[node name="Gazebo" type="Label" parent="CanvasLayer/Gazebo Icon" unique_id=168820211]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 272.0
+offset_right = 265.0
+offset_bottom = 341.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+text = "Gazebo"
+
 [node name="Bakery Icon" type="TextureButton" parent="CanvasLayer" unique_id=296191679]
 offset_left = 849.00006
-offset_top = 749.0
+offset_top = 722.0
 offset_right = 1158.0
-offset_bottom = 955.0
+offset_bottom = 928.0
 scale = Vector2(1.2, 1.2)
 texture_normal = ExtResource("6_4c2oa")
 
+[node name="Bakery" type="Label" parent="CanvasLayer/Bakery Icon" unique_id=1120212228]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 205.0
+offset_right = 240.0
+offset_bottom = 274.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+text = "Bakery"
+
 [node name="Florist Icon" type="TextureButton" parent="CanvasLayer" unique_id=63312706]
 offset_left = 1080.0
-offset_top = 124.0
+offset_top = 92.0
 offset_right = 1355.0
-offset_bottom = 366.0
+offset_bottom = 334.0
 scale = Vector2(1.1, 1.1)
 texture_normal = ExtResource("7_olcgw")
+
+[node name="Florist" type="Label" parent="CanvasLayer/Florist Icon" unique_id=704434664]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 238.0
+offset_right = 216.0
+offset_bottom = 307.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+text = "Florist"
 
 [node name="Pause Screen" parent="CanvasLayer" unique_id=1599019131 instance=ExtResource("8_6q3n4")]
 visible = false

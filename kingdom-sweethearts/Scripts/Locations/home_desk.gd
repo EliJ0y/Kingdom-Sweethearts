@@ -18,6 +18,9 @@ func _ready() -> void:
 		$"Holder Control".process_mode = Node.PROCESS_MODE_INHERIT
 		$"Context Control".visible = false
 
+func _process(delta: float) -> void:
+	update_quest_board()
+
 func _input(event: InputEvent) -> void:
 	if GlobalTracker.new_game:
 		var left_click = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed()
@@ -31,6 +34,19 @@ func _on_scroll_icon_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/scrolls.tscn")
 	$Panel.visible = false
 	$"Scroll Icon".visible = false
+
+func update_quest_board():
+	if GlobalTracker.unread_scrolls == false:
+		var level = GlobalTracker.get_current_level()
+		$"Quest 1".show()
+		$"Quest 2".show()
+		$"Quest 1/Label".text = "Prepare Gifts For " + str(level.characters[0].character_name)
+		$"Quest 2/Label".text = "Prepare Gifts For " + str(level.characters[1].character_name)
+	else:
+		$"Quest 1".hide()
+		$"Quest 2".hide()
+		$"Quest 1/Label".text = ""
+		$"Quest 2/Label".text = ""
 
 func _on_kingdom_book_pressed() -> void:
 	GlobalAudio.play_fx(book_fx, 10)

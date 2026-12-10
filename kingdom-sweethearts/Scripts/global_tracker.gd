@@ -1,7 +1,7 @@
 extends Node
 
 var new_game = true
-var current_level = 3
+var current_level = 1
 var unread_scrolls = true
 
 var levels = [preload("res://Resources/Levels/Level_1.tres"), 
@@ -10,7 +10,7 @@ var levels = [preload("res://Resources/Levels/Level_1.tres"),
 
 var player_inventory = preload("res://Resources/Player_Inventory.tres")
 var total_coins = 100 
-var scroll_count = 2
+var scroll_count = 0
 
 var gazebo_first_visit = true
 
