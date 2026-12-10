@@ -21,6 +21,8 @@ var postcards_mountains = preload("res://Resources/Craft Shop/Postcards_Mountain
 @onready var paper_fx = preload("res://Audio/Sound/Paper Rustle.wav")
 @onready var coin_fx = preload("res://Audio/Sound/Coin Purchase.wav")
 
+var in_confirm_stage = false
+
 func _ready() -> void:
 	GlobalAudio.play_music(maptown_bgm)
 
@@ -93,12 +95,24 @@ func _on_postcards_mountains_pressed() -> void:
 
 func _on_back_pressed() -> void:
 	reset_to_buy()
-	$"CanvasLayer/Shop Panel".hide()
+	if !in_confirm_stage:
+		$"CanvasLayer/Shop Panel/Not Enough Coins".hide()
+		$"CanvasLayer/Shop Panel/Not Enough Space".hide()
+		$"CanvasLayer/Shop Panel".hide()
+	else:
+		in_confirm_stage = false
+		price.text = selected_item.price
+		$"CanvasLayer/Shop Panel/Not Enough Coins".hide()
+		$"CanvasLayer/Shop Panel/Not Enough Space".hide()
 
 func _on_buy_item_pressed() -> void:
+	in_confirm_stage = true
 	if GlobalTracker.total_coins >= int(selected_item.price):
 		$"CanvasLayer/Shop Panel/Buy Item".hide()
 		$"CanvasLayer/Shop Panel/Confirm".show()
+	else:
+		$"CanvasLayer/Shop Panel/Buy Item".hide()
+		$"CanvasLayer/Shop Panel/Not Enough Coins".show()
 
 func _on_confirm_pressed() -> void:
 	if GlobalTracker.player_inventory.inventory.size() < 8  or GlobalTracker.player_inventory.inventory.has(selected_item):
@@ -107,6 +121,9 @@ func _on_confirm_pressed() -> void:
 		GlobalTracker.total_coins -= int(selected_item.price)
 		reset_to_buy()
 		$"CanvasLayer/Shop Panel".hide()
+	else:
+		$"CanvasLayer/Shop Panel/Confirm".hide()
+		$"CanvasLayer/Shop Panel/Not Enough Space".show()
 
 func reset_to_buy():
 	$"CanvasLayer/Shop Panel/Buy Item".show()
