@@ -177,7 +177,12 @@ func get_character(character_name: String) -> CharactersResource:
 
 func start_item_requests():
 	reset_item_requests()
-	var items_handed_over: Array[ShopsResource] = await navigation.open_inventory_for_dialogue()
+	var handed_over: Dictionary = await navigation.open_inventory_for_dialogue()
+	var items_handed_over: Array[ShopsResource] = []
+	
+	for item in handed_over:
+		for i in handed_over[item]:
+			items_handed_over.append(item)
 	
 	if items_handed_over.size() < character.item_requests:
 		if character.item_requests_second != 0:

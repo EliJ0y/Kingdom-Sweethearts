@@ -71,14 +71,14 @@ func _on_book_icon_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/kingdom_book.tscn")
 
 
-func open_inventory_for_dialogue() -> Array[ShopsResource]:
+func open_inventory_for_dialogue() -> Dictionary:
 	$Inventory.handing_items_over = true
 	$Inventory.update_slots()
 	$Inventory.visible = true
 	$"Item Confirmation".visible = true
 	is_inventory_open = true
 	
-	var items_handed_over: Array[ShopsResource] = await $Inventory.items_confirmed
+	var items_handed_over: Dictionary = await $Inventory.items_confirmed
 	
 	$Inventory.handing_items_over = false
 	$Inventory.update_slots()
