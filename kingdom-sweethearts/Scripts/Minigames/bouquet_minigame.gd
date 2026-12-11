@@ -47,7 +47,8 @@ func pick_stalk():
 		if stalk.get_rect().has_point(local) and stalk.is_pixel_opaque(local):
 			dragged_stalk = stalk
 			drag_offset = stalk.position - get_local_mouse_position()
-			stalks_holder.move_child(stalk, -1) # bring to the front
+			#bring the stalk being moved to the front
+			stalks_holder.move_child(stalk, -1)
 			return
 
 func drop_stalk():
@@ -56,3 +57,49 @@ func drop_stalk():
 	if paper_area.has_point(dragged_stalk.position) and !placement_area.has_point(dragged_stalk.position):
 		dragged_stalk.position = dragged_stalk.position.clamp(placement_area.position, placement_area.end)
 	dragged_stalk = null
+
+func wrap_bouquet():
+	var stored_data: Array[Dictionary]
+	var used_counts: Dictionary
+	var positions: Array[Vector2]
+	
+	for stalk in stalks_holder.get_children():
+		if placement_area.has_point(stalk.position):
+			stored_data.append({
+				"flower": stalk.item,
+				"position": stalk.position,
+				"rotation": stalk.rotation,
+				"flipped": stalk.flip_h
+			})
+			used_counts[stalk.item] = used_counts.get(stalk.item, 0) + 1
+			positions.append(stalk.position)
+	
+	#so the stalks' positions in the placement area translate to being in the bouquet
+	if !positions.is_empty():
+		var centre = Vector2.ZERO
+		for pos in positions:
+			centre += pos
+		centre = centre / positions.size()
+		for data in stored_data:
+			data["position"] -= centre
+	
+	for item in used_counts:
+		GlobalTracker.remove_stalks(item, used_counts[item])
+	
+	var bouquet = BouquetsResource.new()
+	bouquet.stalks = stored_data
+	bouquet.texture = preload("res://Graphics/Bouquet.png")
+	bouquet.description = "A hand-made bouquet of flowers!"
+	bouquet.item_type = ShopsResource.ItemType.Bouquet
+	GlobalTracker.update_inventory_item_count(bouquet, 1)
+	
+	hide()
+	for child in stalks_holder.get_children():
+		child.queue_free()
+	finished_arranging.emit()
+
+func _on_left_edge_pressed() -> void:
+	wrap_bouquet()
+
+func _on_right_edge_pressed() -> void:
+	wrap_bouquet()

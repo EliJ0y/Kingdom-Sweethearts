@@ -82,6 +82,7 @@ func reset_game():
 
 
 #minigames code
+#bouquet making minigame
 func get_stalks_in_bouquet() -> Array[ShopsResource]:
 	var stalks: Array[ShopsResource]
 	for i in player_inventory.inventory.size():
@@ -96,3 +97,12 @@ func get_flower_texture(item: ShopsResource) -> Texture2D:
 		return item.texture
 	else:
 		return item.flower_textures[item.colour_index]
+
+func remove_stalks(item: ShopsResource, amount: int):
+	var index = player_inventory.inventory.find(item)
+	if index == -1:
+		return
+	player_inventory.item_count[index] -= amount
+	if player_inventory.item_count[index] <= 0:
+		player_inventory.inventory.remove_at(index)
+		player_inventory.item_count.remove_at(index)

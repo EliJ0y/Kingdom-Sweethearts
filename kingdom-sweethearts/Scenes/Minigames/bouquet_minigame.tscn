@@ -26,9 +26,9 @@ mouse_filter = 2
 
 [node name="Placement Area" type="ReferenceRect" parent="." unique_id=2058272069]
 offset_left = 848.0
-offset_top = 726.0
+offset_top = 584.0
 offset_right = 888.0
-offset_bottom = 743.09955
+offset_bottom = 617.5498
 scale = Vector2(5.7600026, 9.240003)
 mouse_filter = 2
 
@@ -79,3 +79,6 @@ horizontal_alignment = 1
 
 [node name="Stalks Holder" type="Node2D" parent="." unique_id=1576451051]
 position = Vector2(0, 26)
+
+[connection signal="pressed" from="Left Edge" to="." method="_on_left_edge_pressed"]
+[connection signal="pressed" from="Right Edge" to="." method="_on_right_edge_pressed"]

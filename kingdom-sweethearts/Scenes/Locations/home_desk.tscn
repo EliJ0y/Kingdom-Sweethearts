@@ -85,7 +85,7 @@ offset_bottom = 1045.5369
 rotation = -0.080380104
 theme_override_styles/normal = SubResource("StyleBoxEmpty_80ut4")
 
-[node name="Stalks_Holder" type="Node2D" parent="Stalks Bundle" unique_id=1172452813]
+[node name="Stalks Holder" type="Node2D" parent="Stalks Bundle" unique_id=1172452813]
 position = Vector2(106.64981, 61.72006)
 rotation = 1.5707964
 scale = Vector2(1.25, 1.25)
@@ -95,6 +95,10 @@ position = Vector2(71.23973, 60.581814)
 rotation = 1.5791771
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("6_80ut4")
+
+[node name="Bouquets Holder" type="Node2D" parent="." unique_id=2105811016]
+position = Vector2(1512, 972)
+rotation = -1.3089969
 
 [node name="Holder Control" type="Control" parent="." unique_id=1630560141]
 layout_mode = 3

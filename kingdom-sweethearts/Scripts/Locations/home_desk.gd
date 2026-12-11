@@ -3,12 +3,14 @@ extends Node2D
 @onready var book_fx = preload("res://Audio/Sound/Book OpenClose.wav")
 
 @onready var stalks_bundle: Button = $"Stalks Bundle"
-@onready var stalks_holder: Node2D = $"Stalks Bundle/Stalks_Holder"
+@onready var stalks_holder: Node2D = $"Stalks Bundle/Stalks Holder"
 @onready var bouquet_minigame: Node2D = $"Bouquet Minigame"
+@onready var bouquets_holder: Node2D = $"Bouquets Holder"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	GlobalAudio.play_music(home_bgm)
+	bouquet_minigame.finished_arranging.connect(on_bouquet_finished)
 	show_scrolls_holder()
 	draw_stalks_bundle()
 	if GlobalTracker.new_game == true:
@@ -132,3 +134,33 @@ func _on_stalks_bundle_pressed() -> void:
 	$"Holder Control".process_mode = Node.PROCESS_MODE_DISABLED
 	$Navigation.process_mode = Node.PROCESS_MODE_DISABLED
 	bouquet_minigame.start()
+
+func on_bouquet_finished():
+	stalks_bundle.show()
+	$"Kingdom Book".process_mode = Node.PROCESS_MODE_INHERIT
+	$"Holder Control".process_mode = Node.PROCESS_MODE_INHERIT
+	$Navigation.process_mode = Node.PROCESS_MODE_INHERIT
+	draw_stalks_bundle()
+	draw_bouquets()
+
+func draw_bouquets():
+	for bouquet in bouquets_holder.get_children():
+		bouquet.queue_free()
+	
+	for item in GlobalTracker.player_inventory.inventory:
+		if item is BouquetsResource:
+			var bouquet_node = Node2D.new()
+			
+			var wrapped_bouquet = Sprite2D.new()
+			wrapped_bouquet.texture = preload("res://Graphics/Bouquet.png")
+			wrapped_bouquet.scale = Vector2(0.3, 0.3)
+			bouquet_node.add_child(wrapped_bouquet)
+			
+			for stalk_data in item.stalks:
+				var sprite = Sprite2D.new()
+				sprite.texture = GlobalTracker.get_flower_texture(stalk_data["flower"])
+				sprite.position = stalk_data["position"]
+				sprite.rotation = stalk_data["rotation"]
+				sprite.flip_h = stalk_data["flipped"]
+				bouquet_node.add_child(sprite)
+			bouquets_holder.add_child(bouquet_node)

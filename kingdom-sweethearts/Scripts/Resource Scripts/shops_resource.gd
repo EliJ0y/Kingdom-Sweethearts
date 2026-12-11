@@ -5,7 +5,8 @@ class_name ShopsResource
 enum ItemType {WritingMaterials, 
 			   Postcards, 
 			   BakedGoods,
-			   Flowers}
+			   Flowers,
+			   Bouquet}
 
 @export var description: String
 @export var price: String
