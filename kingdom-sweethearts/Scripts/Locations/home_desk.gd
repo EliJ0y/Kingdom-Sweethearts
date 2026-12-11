@@ -2,10 +2,14 @@ extends Node2D
 @onready var home_bgm = preload("res://Audio/Music/KSH_HomeScrolls.wav")
 @onready var book_fx = preload("res://Audio/Sound/Book OpenClose.wav")
 
+@onready var stalks_bundle: Button = $"Stalks Bundle"
+@onready var stalks_holder: Node2D = $"Stalks Bundle/Stalks_Holder"
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	GlobalAudio.play_music(home_bgm)
 	show_scrolls_holder()
+	draw_stalks_bundle()
 	if GlobalTracker.new_game == true:
 		$Navigation.process_mode = Node.PROCESS_MODE_DISABLED
 		$"Kingdom Book".process_mode = Node.PROCESS_MODE_DISABLED
@@ -96,3 +100,30 @@ func _on_scroll_2_mouse_entered() -> void:
 	#possibly add some rotation at some point
 	
 	scroll_2_tween.tween_property(scroll_2, "position:x", scroll_2_movement, 0.1)
+
+
+#minigames code
+func draw_stalks_bundle():
+	for stalk in stalks_holder.get_children():
+		stalk.queue_free()
+	
+	var stalks = GlobalTracker.get_stalks_in_bouquet()
+	stalks_bundle.visible = !stalks.is_empty()
+	
+	for i in stalks.size():
+		var sprite = Sprite2D.new()
+		sprite.texture = GlobalTracker.get_flower_texture(stalks[i])
+		sprite.rotation_degrees = randf_range(11, 20) * [-1, 1].pick_random()
+		var is_flipped = randf() < 0.5
+		sprite.flip_h = is_flipped
+		if !is_flipped:
+			sprite.position = Vector2(-10.0, (randf_range(10.0, 20.0) * [-1, 1].pick_random()))
+		else:
+			sprite.position = Vector2(8.0, (randf_range(10.0, 20.0) * [-1, 1].pick_random()))
+		var knot_point = 0.10
+		var height = sprite.texture.get_height()
+		sprite.offset = Vector2(0, -height * knot_point)
+		stalks_holder.add_child(sprite)
+
+func _on_stalks_bundle_pressed() -> void:
+	pass # Replace with function body.

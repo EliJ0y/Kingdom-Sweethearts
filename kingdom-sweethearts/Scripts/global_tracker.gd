@@ -79,3 +79,20 @@ func reset_game():
 	gazebo_first_visit = true
 	is_scrolls_open = false
 	reset_date_tiers()
+
+
+#minigames code
+func get_stalks_in_bouquet() -> Array[ShopsResource]:
+	var stalks: Array[ShopsResource]
+	for i in player_inventory.inventory.size():
+		var item = player_inventory.inventory[i]
+		if item.item_type == ShopsResource.ItemType.Flowers:
+			for stalk in player_inventory.item_count[i]:
+				stalks.append(item)
+	return stalks
+
+func get_flower_texture(item: ShopsResource) -> Texture2D:
+	if item.flower_textures.is_empty():
+		return item.texture
+	else:
+		return item.flower_textures[item.colour_index]

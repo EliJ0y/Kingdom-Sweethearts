@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://brewn7dcybla" path="res://Scenes/coins.tscn" id="3_j50uc"]
 [ext_resource type="Texture2D" uid="uid://cvswrvt0i0tg1" path="res://Graphics/Open Book.png" id="4_6we3t"]
 [ext_resource type="PackedScene" uid="uid://cm6i7vcbypte4" path="res://Scenes/navigation.tscn" id="5_80ut4"]
+[ext_resource type="Texture2D" uid="uid://d3c4ynhv7ac8l" path="res://Graphics/Twine Ribbon.png" id="6_80ut4"]
 [ext_resource type="Texture2D" uid="uid://dhk5e2btjawhi" path="res://Graphics/UI/Inventory Slot.PNG" id="6_j50uc"]
 [ext_resource type="Texture2D" uid="uid://ef4srtjb57e8" path="res://Graphics/UI/Shop Panel.PNG" id="6_ovl2a"]
 [ext_resource type="FontFile" uid="uid://rhwtmvo511jl" path="res://Fonts/Cormorant-Bold.otf" id="7_k1frb"]
@@ -13,6 +14,8 @@
 [ext_resource type="PackedScene" uid="uid://37tq3gi8sclw" path="res://Scenes/UI Screens/pause_screen.tscn" id="10_vcgwa"]
 [ext_resource type="AudioStream" uid="uid://cx8inflmfu6wu" path="res://Audio/Sound/Book OpenClose.wav" id="11_1bsgf"]
 [ext_resource type="Texture2D" uid="uid://cv77htlibthwt" path="res://Graphics/Scrolls/Opened Scroll.png" id="11_6we3t"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_80ut4"]
 
 [node name="HomeDesk" type="Node2D" unique_id=719714100]
 script = ExtResource("1_qe8kb")
@@ -72,6 +75,25 @@ grow_horizontal = 2
 grow_vertical = 2
 action_mode = 0
 texture_normal = ExtResource("4_6we3t")
+
+[node name="Stalks Bundle" type="Button" parent="." unique_id=252179272]
+offset_left = 258.81805
+offset_top = 955.1552
+offset_right = 651.8181
+offset_bottom = 1029.2538
+rotation = -0.080380104
+theme_override_styles/normal = SubResource("StyleBoxEmpty_80ut4")
+
+[node name="Stalks_Holder" type="Node2D" parent="Stalks Bundle" unique_id=1172452813]
+position = Vector2(175.61174, 39.071457)
+rotation = 1.5707964
+scale = Vector2(1.25, 1.25)
+
+[node name="Twine" type="Sprite2D" parent="Stalks Bundle" unique_id=802845948]
+position = Vector2(145.70863, 36.6626)
+rotation = 1.5791771
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("6_80ut4")
 
 [node name="Holder Control" type="Control" parent="." unique_id=1630560141]
 layout_mode = 3
@@ -179,6 +201,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [connection signal="pressed" from="Kingdom Book" to="." method="_on_kingdom_book_pressed"]
+[connection signal="pressed" from="Stalks Bundle" to="." method="_on_stalks_bundle_pressed"]
 [connection signal="mouse_entered" from="Holder Control/Scroll 1" to="." method="_on_scroll_1_mouse_entered"]
 [connection signal="pressed" from="Holder Control/Scroll 1" to="." method="_on_scroll_1_pressed"]
 [connection signal="mouse_entered" from="Holder Control/Scroll 2" to="." method="_on_scroll_2_mouse_entered"]
