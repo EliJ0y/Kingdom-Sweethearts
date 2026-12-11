@@ -153,7 +153,7 @@ func draw_bouquets():
 			
 			var wrapped_bouquet = Sprite2D.new()
 			wrapped_bouquet.texture = preload("res://Graphics/Bouquet.png")
-			wrapped_bouquet.scale = Vector2(0.3, 0.3)
+			wrapped_bouquet.scale = Vector2(1.4, 1.4)
 			bouquet_node.add_child(wrapped_bouquet)
 			
 			for stalk_data in item.stalks:

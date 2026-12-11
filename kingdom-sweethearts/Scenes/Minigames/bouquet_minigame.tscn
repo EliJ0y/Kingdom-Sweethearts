@@ -26,9 +26,9 @@ mouse_filter = 2
 
 [node name="Placement Area" type="ReferenceRect" parent="." unique_id=2058272069]
 offset_left = 848.0
-offset_top = 584.0
+offset_top = 722.0
 offset_right = 888.0
-offset_bottom = 617.5498
+offset_bottom = 749.5974
 scale = Vector2(5.7600026, 9.240003)
 mouse_filter = 2
 

@@ -3,5 +3,5 @@
 [ext_resource type="Script" uid="uid://dk01l1rcy4gx2" path="res://Scripts/Minigames/bouquet_stalk.gd" id="1_355n4"]
 
 [node name="Bouquet Stalk" type="Sprite2D" unique_id=704330809]
-scale = Vector2(1.5, 1.5)
+scale = Vector2(1.25, 1.25)
 script = ExtResource("1_355n4")
