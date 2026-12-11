@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cxp8jrpsajffm"]
+
+[ext_resource type="Script" uid="uid://dk01l1rcy4gx2" path="res://Scripts/Minigames/bouquet_stalk.gd" id="1_355n4"]
+
+[node name="Bouquet Stalk" type="Sprite2D" unique_id=704330809]
+script = ExtResource("1_355n4")

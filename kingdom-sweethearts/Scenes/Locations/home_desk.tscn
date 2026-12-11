@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://ef4srtjb57e8" path="res://Graphics/UI/Shop Panel.PNG" id="6_ovl2a"]
 [ext_resource type="FontFile" uid="uid://rhwtmvo511jl" path="res://Fonts/Cormorant-Bold.otf" id="7_k1frb"]
 [ext_resource type="Texture2D" uid="uid://cp2yn3d5b313s" path="res://Graphics/Icons/Scroll Icon.png" id="8_cutc5"]
+[ext_resource type="PackedScene" uid="uid://v72yt2sn5377" path="res://Scenes/Minigames/bouquet_minigame.tscn" id="8_ovl2a"]
 [ext_resource type="Texture2D" uid="uid://bteijx4vbhw0e" path="res://Graphics/UI/Coins Sparkle.png" id="9_m4g7f"]
 [ext_resource type="PackedScene" uid="uid://37tq3gi8sclw" path="res://Scenes/UI Screens/pause_screen.tscn" id="10_vcgwa"]
 [ext_resource type="AudioStream" uid="uid://cx8inflmfu6wu" path="res://Audio/Sound/Book OpenClose.wav" id="11_1bsgf"]
@@ -77,20 +78,20 @@ action_mode = 0
 texture_normal = ExtResource("4_6we3t")
 
 [node name="Stalks Bundle" type="Button" parent="." unique_id=252179272]
-offset_left = 258.81805
-offset_top = 955.1552
-offset_right = 651.8181
-offset_bottom = 1029.2538
+offset_left = 247.73882
+offset_top = 919.04254
+offset_right = 534.9543
+offset_bottom = 1045.5369
 rotation = -0.080380104
 theme_override_styles/normal = SubResource("StyleBoxEmpty_80ut4")
 
 [node name="Stalks_Holder" type="Node2D" parent="Stalks Bundle" unique_id=1172452813]
-position = Vector2(175.61174, 39.071457)
+position = Vector2(106.64981, 61.72006)
 rotation = 1.5707964
 scale = Vector2(1.25, 1.25)
 
 [node name="Twine" type="Sprite2D" parent="Stalks Bundle" unique_id=802845948]
-position = Vector2(145.70863, 36.6626)
+position = Vector2(71.23973, 60.581814)
 rotation = 1.5791771
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("6_80ut4")
@@ -131,6 +132,9 @@ scale = Vector2(0.7, 0.7)
 scale = Vector2(0.5, 0.6)
 texture = ExtResource("6_j50uc")
 centered = false
+
+[node name="Bouquet Minigame" parent="." unique_id=1249382758 instance=ExtResource("8_ovl2a")]
+visible = false
 
 [node name="Navigation" parent="." unique_id=651092304 instance=ExtResource("5_80ut4")]
 

@@ -4,6 +4,7 @@ extends Node2D
 
 @onready var stalks_bundle: Button = $"Stalks Bundle"
 @onready var stalks_holder: Node2D = $"Stalks Bundle/Stalks_Holder"
+@onready var bouquet_minigame: Node2D = $"Bouquet Minigame"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -117,13 +118,17 @@ func draw_stalks_bundle():
 		var is_flipped = randf() < 0.5
 		sprite.flip_h = is_flipped
 		if !is_flipped:
-			sprite.position = Vector2(-10.0, (randf_range(10.0, 20.0) * [-1, 1].pick_random()))
+			sprite.position = Vector2(-10.0, (randf_range(2.0, 10.0) * [-1, 1].pick_random()))
 		else:
-			sprite.position = Vector2(8.0, (randf_range(10.0, 20.0) * [-1, 1].pick_random()))
+			sprite.position = Vector2(8.0, (randf_range(2.0, 10.0) * [-1, 1].pick_random()))
 		var knot_point = 0.10
 		var height = sprite.texture.get_height()
 		sprite.offset = Vector2(0, -height * knot_point)
 		stalks_holder.add_child(sprite)
 
 func _on_stalks_bundle_pressed() -> void:
-	pass # Replace with function body.
+	stalks_bundle.hide()
+	$"Kingdom Book".process_mode = Node.PROCESS_MODE_DISABLED
+	$"Holder Control".process_mode = Node.PROCESS_MODE_DISABLED
+	$Navigation.process_mode = Node.PROCESS_MODE_DISABLED
+	bouquet_minigame.start()

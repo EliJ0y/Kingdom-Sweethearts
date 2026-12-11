@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://v72yt2sn5377"]
+
+[ext_resource type="Script" uid="uid://dd84nwhdck782" path="res://Scripts/Minigames/bouquet_minigame.gd" id="1_bspak"]
+[ext_resource type="Texture2D" uid="uid://dfik8e7qfga5s" path="res://Graphics/Bouquet Paper.png" id="2_bspak"]
+
+[node name="Bouquet Minigame" type="Node2D" unique_id=1249382758]
+script = ExtResource("1_bspak")
+
+[node name="Bouquet Paper" type="Sprite2D" parent="." unique_id=641237655]
+position = Vector2(495, 677)
+scale = Vector2(0.48385414, 0.39351854)
+texture = ExtResource("2_bspak")
+centered = false
+
+[node name="Home Desk Area" type="ReferenceRect" parent="." unique_id=416777358]
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="Paper Area" type="ReferenceRect" parent="." unique_id=48377031]
+offset_left = 611.0
+offset_top = 721.0
+offset_right = 1300.0
+offset_bottom = 1060.0
+mouse_filter = 2
+
+[node name="Placement Area" type="ReferenceRect" parent="." unique_id=2058272069]
+offset_left = 848.0
+offset_top = 726.0
+offset_right = 888.0
+offset_bottom = 743.09955
+scale = Vector2(5.7600026, 9.240003)
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="Placement Area" unique_id=644917744]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.34721375
+offset_top = -0.43289948
+offset_right = 0.27775574
+offset_bottom = 0.10823822
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.28799996, 0.96, 0, 0.44705883)
+
+[node name="Left Edge" type="Button" parent="." unique_id=1505138186]
+offset_left = 608.0
+offset_top = 720.0
+offset_right = 708.0
+offset_bottom = 1060.0
+theme_override_font_sizes/font_size = 20
+text = "Wrap
+Up The
+Bouquet"
+
+[node name="Right Edge" type="Button" parent="." unique_id=423600106]
+offset_left = 1199.0
+offset_top = 720.0
+offset_right = 1299.0
+offset_bottom = 1060.0
+theme_override_font_sizes/font_size = 20
+text = "Wrap
+Up The
+Bouquet"
+
+[node name="Drag Outside To___" type="Label" parent="." unique_id=1938780591]
+offset_left = 810.0
+offset_top = 991.0
+offset_right = 1124.0
+offset_bottom = 1050.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Drag stalks outside of the 
+bouquet paper if not using them"
+horizontal_alignment = 1
+
+[node name="Stalks Holder" type="Node2D" parent="." unique_id=1576451051]
+position = Vector2(0, 26)
