@@ -96,10 +96,6 @@ rotation = 1.5791771
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("6_80ut4")
 
-[node name="Bouquets Holder" type="Node2D" parent="." unique_id=2105811016]
-position = Vector2(1512, 972)
-rotation = -1.3089969
-
 [node name="Holder Control" type="Control" parent="." unique_id=1630560141]
 layout_mode = 3
 anchors_preset = 15
@@ -136,6 +132,10 @@ scale = Vector2(0.7, 0.7)
 scale = Vector2(0.5, 0.6)
 texture = ExtResource("6_j50uc")
 centered = false
+
+[node name="Bouquets Holder" type="Node2D" parent="." unique_id=2105811016]
+position = Vector2(1504.9999, 941.99994)
+rotation = -1.3089969
 
 [node name="Bouquet Minigame" parent="." unique_id=1249382758 instance=ExtResource("8_ovl2a")]
 visible = false

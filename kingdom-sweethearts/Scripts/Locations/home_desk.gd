@@ -13,6 +13,7 @@ func _ready() -> void:
 	bouquet_minigame.finished_arranging.connect(on_bouquet_finished)
 	show_scrolls_holder()
 	draw_stalks_bundle()
+	draw_bouquets()
 	if GlobalTracker.new_game == true:
 		$Navigation.process_mode = Node.PROCESS_MODE_DISABLED
 		$"Kingdom Book".process_mode = Node.PROCESS_MODE_DISABLED
@@ -147,9 +148,24 @@ func draw_bouquets():
 	for bouquet in bouquets_holder.get_children():
 		bouquet.queue_free()
 	
+	var bouquet_index = 0
+	
 	for item in GlobalTracker.player_inventory.inventory:
 		if item is BouquetsResource:
 			var bouquet_node = Node2D.new()
+			
+			var x_offset = 0.0
+			var y_offset = -bouquet_index * 10.0
+			if bouquet_index > 0:
+				var layer = ceili(float(bouquet_index) / 2.0)
+				var direction
+				if bouquet_index % 2 == 0:
+					direction = 1.0
+				else:
+					direction = -1.0
+				x_offset = layer * 15.0 * direction
+			bouquet_node.position = Vector2(x_offset, y_offset)
+			bouquet_node.z_index = bouquet_index
 			
 			var wrapped_bouquet = Sprite2D.new()
 			wrapped_bouquet.texture = preload("res://Graphics/Bouquet.png")
@@ -164,3 +180,4 @@ func draw_bouquets():
 				sprite.flip_h = stalk_data["flipped"]
 				bouquet_node.add_child(sprite)
 			bouquets_holder.add_child(bouquet_node)
+			bouquet_index += 1

@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dd84nwhdck782" path="res://Scripts/Minigames/bouquet_minigame.gd" id="1_bspak"]
 [ext_resource type="Texture2D" uid="uid://dfik8e7qfga5s" path="res://Graphics/Bouquet Paper.png" id="2_bspak"]
+[ext_resource type="Texture2D" uid="uid://ca0o6k3matfi8" path="res://Graphics/Flip Horizontal Icon.png" id="3_28xad"]
+[ext_resource type="Texture2D" uid="uid://dkh4d8p2lw82" path="res://Graphics/Rotate Icon.png" id="4_doivq"]
 
 [node name="Bouquet Minigame" type="Node2D" unique_id=1249382758]
 script = ExtResource("1_bspak")
@@ -28,7 +30,7 @@ mouse_filter = 2
 offset_left = 848.0
 offset_top = 722.0
 offset_right = 888.0
-offset_bottom = 749.5974
+offset_bottom = 744.8355
 scale = Vector2(5.7600026, 9.240003)
 mouse_filter = 2
 
@@ -65,6 +67,22 @@ theme_override_font_sizes/font_size = 20
 text = "Wrap
 Up The
 Bouquet"
+
+[node name="Flip Horizontal Icon" type="TextureButton" parent="." unique_id=2123060771]
+offset_left = 913.0
+offset_top = 942.0
+offset_right = 1425.0
+offset_bottom = 1454.0
+scale = Vector2(0.08, 0.08)
+texture_normal = ExtResource("3_28xad")
+
+[node name="Rotate Icon" type="TextureButton" parent="." unique_id=1367750176]
+offset_left = 977.0
+offset_top = 947.0
+offset_right = 1489.0
+offset_bottom = 1459.0
+scale = Vector2(0.06, 0.06)
+texture_normal = ExtResource("4_doivq")
 
 [node name="Drag Outside To___" type="Label" parent="." unique_id=1938780591]
 offset_left = 810.0
