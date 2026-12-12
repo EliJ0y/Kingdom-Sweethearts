@@ -8,6 +8,8 @@ signal finished_arranging
 @onready var flip_horizontal_icon: TextureButton = $"Flip Horizontal Icon"
 @onready var rotate_icon: TextureButton = $"Rotate Icon"
 @onready var stalks_holder: Node2D = $"Stalks Holder"
+@onready var icon_renderer: SubViewport = $"Icon Renderer"
+@onready var icon_content: Node2D = $"Icon Renderer/Icon Content"
 
 var individual_stalk_scene = preload("res://Scenes/Minigames/bouquet_stalk.tscn")
 
@@ -97,6 +99,27 @@ func on_rotate_button_down():
 func on_rotate_button_up():
 	is_rotating = false
 
+func render_bouquet_icon(stored_data: Array[Dictionary]) -> ImageTexture:
+	for child in icon_content.get_children():
+		child.queue_free()
+	
+	var wrapped_bouquet = Sprite2D.new()
+	wrapped_bouquet.texture = preload("res://Graphics/Bouquet.png")
+	icon_content.add_child(wrapped_bouquet)
+	
+	for stalk_data in stored_data:
+		var sprite = Sprite2D.new()
+		sprite.texture = GlobalTracker.get_flower_texture(stalk_data["flower"])
+		sprite.scale = Vector2(0.7, 0.7)
+		sprite.position = stalk_data["position"]
+		sprite.rotation = stalk_data["rotation"]
+		sprite.flip_h = stalk_data["flipped"]
+		icon_content.add_child(sprite)
+	
+	await RenderingServer.frame_post_draw
+	var image = icon_renderer.get_texture().get_image()
+	return ImageTexture.create_from_image(image)
+
 func wrap_bouquet():
 	var stored_data: Array[Dictionary]
 	var stalks_per_flower: Dictionary
@@ -127,7 +150,7 @@ func wrap_bouquet():
 	
 	var bouquet = BouquetsResource.new()
 	bouquet.stalks = stored_data
-	bouquet.texture = preload("res://Graphics/Bouquet.png")
+	bouquet.texture = await render_bouquet_icon(stored_data)
 	bouquet.description = "A hand-made bouquet of flowers!"
 	bouquet.item_type = ShopsResource.ItemType.Bouquet
 	GlobalTracker.update_inventory_item_count(bouquet, 1)
