@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="TipsResource" format=3 uid="uid://s0bjy780u5le"]
+
+[ext_resource type="Script" uid="uid://gh40vkq1jids" path="res://Scripts/Resource Scripts/tips_resource.gd" id="1_4r6vm"]
+
+[resource]
+script = ExtResource("1_4r6vm")
+tips = Array[String](["Read the scrolls carefully!", "The book on the kingdom has extra information.", "Use the map to travel to shops!", "Consider your gold before purchases.", "The nobles wait at the gazebo for their date.", "Go meet the nobles when you're prepared!", "The more appropriate the gift, the better the date!", "Hate, Friendship, or Love?"])
+metadata/_custom_type_script = "uid://gh40vkq1jids"

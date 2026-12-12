@@ -1,6 +1,7 @@
 extends Node2D
 @onready var home_bgm = preload("res://Audio/Music/KSH_HomeScrolls.wav")
 @onready var book_fx = preload("res://Audio/Sound/Book OpenClose.wav")
+@onready var tips_resource = preload("res://Resources/Tips.tres")
 
 @onready var stalks_bundle: Button = $"Stalks Bundle"
 @onready var stalks_holder: Node2D = $"Stalks Bundle/Stalks Holder"
@@ -10,6 +11,7 @@ extends Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	GlobalAudio.play_music(home_bgm)
+	update_tips_board()
 	bouquet_minigame.finished_arranging.connect(on_bouquet_finished)
 	show_scrolls_holder()
 	draw_stalks_bundle()
@@ -26,9 +28,6 @@ func _ready() -> void:
 		$"Holder Control".process_mode = Node.PROCESS_MODE_INHERIT
 		$"Context Control".visible = false
 
-func _process(delta: float) -> void:
-	update_quest_board()
-
 func _input(event: InputEvent) -> void:
 	if GlobalTracker.new_game:
 		var left_click = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed()
@@ -43,18 +42,21 @@ func _on_scroll_icon_pressed() -> void:
 	$Panel.visible = false
 	$"Scroll Icon".visible = false
 
-func update_quest_board():
-	if GlobalTracker.unread_scrolls == false:
-		var level = GlobalTracker.get_current_level()
-		$"Quest 1".show()
-		$"Quest 2".show()
-		$"Quest 1/Label".text = "Prepare Gifts For " + str(level.characters[0].character_name)
-		$"Quest 2/Label".text = "Prepare Gifts For " + str(level.characters[1].character_name)
-	else:
+func update_tips_board():
+	if GlobalTracker.current_level == 1 and GlobalTracker.unread_scrolls == true:
 		$"Quest 1".hide()
 		$"Quest 2".hide()
 		$"Quest 1/Label".text = ""
 		$"Quest 2/Label".text = ""
+	else:
+		$"Quest 1".show()
+		$"Quest 2".show()
+		var available_tips = range(tips_resource.tips.size())
+		var first_tip = available_tips.pick_random()
+		available_tips.erase(first_tip)
+		var second_tip = available_tips.pick_random()
+		$"Quest 1/Label".text = tips_resource.tips[first_tip]
+		$"Quest 2/Label".text = tips_resource.tips[second_tip]
 
 func _on_kingdom_book_pressed() -> void:
 	GlobalAudio.play_fx(book_fx, 10)
