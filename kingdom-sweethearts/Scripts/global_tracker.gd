@@ -9,7 +9,7 @@ var levels = [preload("res://Resources/Levels/Level_1.tres"),
 			  preload("res://Resources/Levels/Level_3.tres")]
 
 var player_inventory = preload("res://Resources/Player_Inventory.tres")
-var total_coins = 100 
+var total_coins = 0
 var scroll_count = 0
 
 var gazebo_first_visit = true
@@ -19,6 +19,8 @@ var is_scrolls_open = false
 var date_tiers: Array[int] = [-1, -1]
 
 var rose_colours: Array[ShopsResource] = []
+
+var book_objective_marker_shown = false
 
 func _ready() -> void:
 	var roses = preload("res://Resources/Florist/Roses.tres")

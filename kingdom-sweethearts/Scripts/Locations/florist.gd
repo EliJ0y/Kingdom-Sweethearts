@@ -127,7 +127,7 @@ func _on_buy_1_stalk_pressed() -> void:
 			$"CanvasLayer/Shop Panel/Colour 3".show()
 			$"CanvasLayer/Shop Panel/Colour 3".text = selected_item.flower_colours[2]
 		else:
-			$"CanvasLayer/Shop Panel/Confirm".show()
+			show_confirm_at($"CanvasLayer/Shop Panel/Buy 1 Stalk")
 	else:
 		in_confirm_stage = true
 		$"CanvasLayer/Shop Panel/Buy 1 Stalk".hide()
@@ -152,7 +152,7 @@ func _on_buy_2_stalks_pressed() -> void:
 			$"CanvasLayer/Shop Panel/Colour 3".show()
 			$"CanvasLayer/Shop Panel/Colour 3".text = selected_item.flower_colours[2]
 		else:
-			$"CanvasLayer/Shop Panel/Confirm".show()
+			show_confirm_at($"CanvasLayer/Shop Panel/Buy 2 Stalks")
 	else:
 		in_confirm_stage = true
 		$"CanvasLayer/Shop Panel/Buy 1 Stalk".hide()
@@ -176,7 +176,7 @@ func _on_buy_5_stalks_pressed() -> void:
 			$"CanvasLayer/Shop Panel/Colour 3".show()
 			$"CanvasLayer/Shop Panel/Colour 3".text = selected_item.flower_colours[2]
 		else:
-			$"CanvasLayer/Shop Panel/Confirm".show()
+			show_confirm_at($"CanvasLayer/Shop Panel/Buy 5 Stalks")
 	else:
 		in_confirm_stage = true
 		$"CanvasLayer/Shop Panel/Buy 1 Stalk".hide()
@@ -188,22 +188,27 @@ func _on_colour_1_pressed() -> void:
 	$"CanvasLayer/Shop Panel/Colour 1".hide()
 	$"CanvasLayer/Shop Panel/Colour 2".hide()
 	$"CanvasLayer/Shop Panel/Colour 3".hide()
-	$"CanvasLayer/Shop Panel/Confirm".show()
+	show_confirm_at($"CanvasLayer/Shop Panel/Colour 1")
 	selected_item = GlobalTracker.rose_colours[0]
 
 func _on_colour_2_pressed() -> void:
 	$"CanvasLayer/Shop Panel/Colour 1".hide()
 	$"CanvasLayer/Shop Panel/Colour 2".hide()
 	$"CanvasLayer/Shop Panel/Colour 3".hide()
-	$"CanvasLayer/Shop Panel/Confirm".show()
+	show_confirm_at($"CanvasLayer/Shop Panel/Colour 2")
 	selected_item = GlobalTracker.rose_colours[1]
 
 func _on_colour_3_pressed() -> void:
 	$"CanvasLayer/Shop Panel/Colour 1".hide()
 	$"CanvasLayer/Shop Panel/Colour 2".hide()
 	$"CanvasLayer/Shop Panel/Colour 3".hide()
-	$"CanvasLayer/Shop Panel/Confirm".show()
+	show_confirm_at($"CanvasLayer/Shop Panel/Colour 3")
 	selected_item = GlobalTracker.rose_colours[2]
+
+func show_confirm_at(button: Control):
+	var confirm_button = $"CanvasLayer/Shop Panel/Confirm"
+	confirm_button.position = button.position + button.size / 2 - confirm_button.size / 2
+	$"CanvasLayer/Shop Panel/Confirm".show()
 
 func _on_confirm_pressed() -> void:
 	if GlobalTracker.player_inventory.inventory.size() < 8 or GlobalTracker.player_inventory.inventory.has(selected_item):

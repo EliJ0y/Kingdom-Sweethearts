@@ -109,10 +109,15 @@ func _on_buy_item_pressed() -> void:
 	in_confirm_stage = true
 	if GlobalTracker.total_coins >= int(selected_item.price):
 		$"CanvasLayer/Shop Panel/Buy Item".hide()
-		$"CanvasLayer/Shop Panel/Confirm".show()
+		show_confirm_at($"CanvasLayer/Shop Panel/Buy Item")
 	else:
 		$"CanvasLayer/Shop Panel/Buy Item".hide()
 		$"CanvasLayer/Shop Panel/Not Enough Coins".show()
+
+func show_confirm_at(button: Control):
+	var confirm_button = $"CanvasLayer/Shop Panel/Confirm"
+	confirm_button.position = button.position + button.size / 2 - confirm_button.size / 2
+	$"CanvasLayer/Shop Panel/Confirm".show()
 
 func _on_confirm_pressed() -> void:
 	if GlobalTracker.player_inventory.inventory.size() < 8  or GlobalTracker.player_inventory.inventory.has(selected_item):

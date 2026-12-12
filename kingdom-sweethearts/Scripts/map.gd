@@ -4,11 +4,16 @@ extends Node2D
 @onready var maptown_bgm = preload("res://Audio/Music/KSH_MapTown.wav")
 @onready var door_fx = preload("res://Audio/Sound/Door OpenClose.wav")
 func _ready() -> void:
+	show_objective_markers()
 	GlobalAudio.play_music(maptown_bgm)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func show_objective_markers():
+	if GlobalTracker.current_level == 1:
+		if !GlobalTracker.player_inventory.inventory.is_empty():
+			$"CanvasLayer/Gazebo Icon/Objective Marker".show()
+	else:
+		$"CanvasLayer/Home Icon/Objective Marker".hide()
+		$"CanvasLayer/Gazebo Icon/Objective Marker".hide()
 
 func _on_home_icon_pressed() -> void:
 	GlobalAudio.play_fx(door_fx, 10)

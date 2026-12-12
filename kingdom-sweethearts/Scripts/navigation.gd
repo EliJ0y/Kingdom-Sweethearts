@@ -8,10 +8,12 @@ var is_inventory_open = false
 @onready var book_fx = preload("res://Audio/Sound/Book OpenClose.wav")
 
 func _ready() -> void:
+	show_objective_markers()
 	if GlobalTracker.unread_scrolls:
-		$"Scroll Icon/Sparkle".visible = true
+		if GlobalTracker.current_level != 1:
+			$"Scroll Icon/Objective Marker".show()
 	else:
-		$"Scroll Icon/Sparkle".visible = false
+		$"Scroll Icon/Objective Marker".hide()
 	
 	if get_tree().current_scene.scene_file_path == "res://Scenes/Locations/dialogue.tscn":
 		for icon in [$"Home Icon", $"Scroll Icon", $"Map Icon", $"Inventory Icon", $"Book Icon"]:
@@ -68,8 +70,25 @@ func _on_inventory_icon_pressed() -> void:
 func _on_book_icon_pressed() -> void:
 	GlobalAudio.play_fx(book_fx, 10)
 	GlobalTracker.is_scrolls_open = false
+	GlobalTracker.book_objective_marker_shown = true
 	get_tree().change_scene_to_file("res://Scenes/kingdom_book.tscn")
 
+
+func show_objective_markers():
+	if GlobalTracker.current_level == 1:
+		if GlobalTracker.unread_scrolls == false:
+			$"Book Icon/Objective Marker".show()
+			if GlobalTracker.book_objective_marker_shown:
+				$"Book Icon/Objective Marker".hide()
+				$"Map Icon/Objective Marker".show()
+				if !GlobalTracker.player_inventory.inventory.is_empty() or get_tree().current_scene.scene_file_path == "res://Scenes/Locations/bakery.tscn" or get_tree().current_scene.scene_file_path == "res://Scenes/Locations/craft_shop.tscn" or get_tree().current_scene.scene_file_path == "res://Scenes/Locations/florist.tscn":
+					$"Map Icon/Objective Marker".hide()
+	else:
+		$"Home Icon/Objective Marker".hide()
+		$"Scroll Icon/Objective Marker".hide()
+		$"Map Icon/Objective Marker".hide()
+		$"Inventory Icon/Objective Marker".hide()
+		$"Book Icon/Objective Marker".hide()
 
 func open_inventory_for_dialogue() -> Dictionary:
 	$Inventory.handing_items_over = true

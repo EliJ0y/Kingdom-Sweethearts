@@ -51,6 +51,7 @@ func update_tips_board():
 	else:
 		$"Quest 1".show()
 		$"Quest 2".show()
+		$"See More Tips".show()
 		var available_tips = range(tips_resource.tips.size())
 		var first_tip = available_tips.pick_random()
 		available_tips.erase(first_tip)
@@ -58,8 +59,12 @@ func update_tips_board():
 		$"Quest 1/Label".text = tips_resource.tips[first_tip]
 		$"Quest 2/Label".text = tips_resource.tips[second_tip]
 
+func _on_see_more_tips_pressed() -> void:
+	update_tips_board()
+
 func _on_kingdom_book_pressed() -> void:
 	GlobalAudio.play_fx(book_fx, 10)
+	GlobalTracker.book_objective_marker_shown = true
 	get_tree().change_scene_to_file("res://Scenes/kingdom_book.tscn")
 
 

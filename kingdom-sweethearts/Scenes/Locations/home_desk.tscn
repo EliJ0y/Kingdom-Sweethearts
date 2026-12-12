@@ -16,6 +16,12 @@
 [ext_resource type="AudioStream" uid="uid://cx8inflmfu6wu" path="res://Audio/Sound/Book OpenClose.wav" id="11_1bsgf"]
 [ext_resource type="Texture2D" uid="uid://cv77htlibthwt" path="res://Graphics/Scrolls/Opened Scroll.png" id="11_6we3t"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n01f5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kqkb4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lme2a"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_80ut4"]
 
 [node name="HomeDesk" type="Node2D" unique_id=719714100]
@@ -64,6 +70,21 @@ theme_override_font_sizes/font_size = 60
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="See More Tips" type="Button" parent="." unique_id=1060676709]
+visible = false
+offset_left = 163.0
+offset_top = 472.0
+offset_right = 413.0
+offset_bottom = 529.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.460347, 0.46034706, 0.460348, 1)
+theme_override_fonts/font = ExtResource("7_k1frb")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxEmpty_n01f5")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_kqkb4")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_lme2a")
+text = "See More Tips?"
 
 [node name="Coins" parent="." unique_id=1568081122 instance=ExtResource("3_j50uc")]
 
@@ -214,6 +235,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[connection signal="pressed" from="See More Tips" to="." method="_on_see_more_tips_pressed"]
 [connection signal="pressed" from="Kingdom Book" to="." method="_on_kingdom_book_pressed"]
 [connection signal="pressed" from="Stalks Bundle" to="." method="_on_stalks_bundle_pressed"]
 [connection signal="mouse_entered" from="Holder Control/Scroll 1" to="." method="_on_scroll_1_mouse_entered"]

@@ -9,7 +9,7 @@
 [resource]
 script = ExtResource("1_aqj1x")
 texturebutton = ExtResource("3_vc8kh")
-lines = Array[String](["Hail and well met from Oceirea!", "I am Duke Silvester, set to be matchmade with Wildegon's Duke Kohan in three days.", "I have heard much of his strength and admire him greatly! I do hope these feelings are mutual.", "To help in your preparations, I have heard that he has a soft spot for wildflowers. Perhaps a bouquet would be a nice gift?", "I eagerly anticipate meeting him!"])
+lines = Array[String](["Hail and well met from Oceirea!", "I am Duke Silvester, set to be matchmade with Wildegon's Duke Kohan in three days.", "I have heard much of his strength and admire him greatly! I do hope these feelings are mutual.", "To help in your preparations, I have heard he has a soft spot for his region's wildflowers. Perhaps a bouquet would be a nice gift?", "I eagerly anticipate meeting him!"])
 font = ExtResource("1_vc8kh")
 font_size = 36
 scroll_coins = 40

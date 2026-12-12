@@ -21,7 +21,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Opened Scroll" type="Sprite2D" parent="CanvasLayer" unique_id=504537658]
 position = Vector2(960, 540)
-scale = Vector2(1.1, 1.1)
+scale = Vector2(1.4, 1.4)
 texture = ExtResource("3_wuk2y")
 
 [node name="Text 1" type="Label" parent="CanvasLayer/Opened Scroll" unique_id=2117785961]
@@ -37,7 +37,6 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.70779884, 0.6540894)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 32
 autowrap_mode = 3
 
 [node name="Text 2" type="Label" parent="CanvasLayer/Opened Scroll" unique_id=1029622713]
@@ -54,7 +53,6 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.70779884, 0.6540894)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 32
 autowrap_mode = 3
 
 [node name="Ribbon Arrow" type="TextureButton" parent="CanvasLayer/Opened Scroll" unique_id=310731560]

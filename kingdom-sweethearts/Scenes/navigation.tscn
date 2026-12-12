@@ -118,6 +118,21 @@ offset_bottom = 288.0
 scale = Vector2(0.45, 0.45)
 texture_normal = ExtResource("3_wi6jk")
 
+[node name="Objective Marker" type="Label" parent="Home Icon" unique_id=1233025988]
+visible = false
+layout_mode = 0
+offset_left = 20.0
+offset_top = -48.88889
+offset_right = 70.0
+offset_bottom = 197.11111
+theme_override_colors/font_color = Color(0.9333264, 4.813075e-06, 9.62615e-07, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 180
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Scroll Icon" type="TextureButton" parent="." unique_id=1993742965]
 offset_left = 1790.0
 offset_top = 140.0
@@ -133,6 +148,21 @@ position = Vector2(120, 110)
 scale = Vector2(2, 2)
 texture = ExtResource("5_hoqp4")
 
+[node name="Objective Marker" type="Label" parent="Scroll Icon" unique_id=1221221025]
+visible = false
+layout_mode = 0
+offset_left = 20.0
+offset_top = -48.88889
+offset_right = 70.0
+offset_bottom = 197.11111
+theme_override_colors/font_color = Color(0.9333264, 4.813075e-06, 9.62615e-07, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 180
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Map Icon" type="TextureButton" parent="." unique_id=310295487]
 offset_left = 1785.0
 offset_top = 260.0
@@ -142,6 +172,21 @@ scale = Vector2(0.5, 0.5)
 action_mode = 0
 texture_normal = ExtResource("5_wi6jk")
 
+[node name="Objective Marker" type="Label" parent="Map Icon" unique_id=1200875002]
+visible = false
+layout_mode = 0
+offset_left = 20.0
+offset_top = -48.88889
+offset_right = 70.0
+offset_bottom = 197.11111
+theme_override_colors/font_color = Color(0.9333264, 4.813075e-06, 9.62615e-07, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 180
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Inventory Icon" type="TextureButton" parent="." unique_id=915603776]
 offset_left = 1790.0
 offset_top = 380.0
@@ -150,6 +195,21 @@ offset_bottom = 620.0
 scale = Vector2(0.5, 0.5)
 texture_normal = ExtResource("5_5pagq")
 
+[node name="Objective Marker" type="Label" parent="Inventory Icon" unique_id=363485845]
+visible = false
+layout_mode = 0
+offset_left = 20.0
+offset_top = -65.99997
+offset_right = 70.0
+offset_bottom = 180.00003
+theme_override_colors/font_color = Color(0.9333264, 4.813075e-06, 9.62615e-07, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 180
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Book Icon" type="TextureButton" parent="." unique_id=296095968]
 offset_left = 1785.0
 offset_top = 500.0
@@ -157,6 +217,21 @@ offset_right = 2025.0
 offset_bottom = 740.0
 scale = Vector2(0.5, 0.5)
 texture_normal = ExtResource("8_c3rqk")
+
+[node name="Objective Marker" type="Label" parent="Book Icon" unique_id=955629058]
+visible = false
+layout_mode = 0
+offset_left = 20.0
+offset_top = -77.99997
+offset_right = 70.0
+offset_bottom = 168.00003
+theme_override_colors/font_color = Color(0.9333264, 4.813075e-06, 9.62615e-07, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 180
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Home Icon SFX" type="AudioStreamPlayer2D" parent="." unique_id=804372314]
 stream = ExtResource("9_vu05f")
