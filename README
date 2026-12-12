@@ -15,7 +15,7 @@ How to play:
 Repeat this loop from step 3 onwards for each level in a similar fashion
 
 
-Built in Godot game engine with GDScript. Music made with virtual instruments in Bandlab. Fonts and sound effects were found free online. 
+Built in Godot game engine with GDScript. Music made with virtual instruments in Bandlab. Fonts and sound effects and a few icons were found free online. 
 SFX:
 Book Open/Close: The Big Book.mp3 by thepaganpanda -- https://freesound.org/s/626443/ -- License: Attribution 4.0
 Door Open/Close: Door opening and closing 7 by JakLocke -- https://freesound.org/s/261110/ -- License: Attribution 4.0
@@ -24,18 +24,22 @@ Coin Sparkle: Menu Click-Sparkle  by Soughtaftersounds -- https://freesound.org/
 Page Flip: rustling paper.wav by keweldog -- https://freesound.org/s/181774/ -- License: Creative Commons 0
 Satchel OpenClose: leather-bag-cloth-movement-5.wav by jarhead123 -- https://freesound.org/s/557401/ -- License: Attribution 3.0
 Bread Crunch: bread crunch.wav by mealwyrm -- https://freesound.org/s/495813/ -- License: Creative Commons 0
-Paper Rustle: PaperRustling01.wav by nickyg11p -- https://freesound.org/s/390863/ -- License: Creative Commons 0
-Flower Rustle: Stroking flower.wav by Edelhanie -- https://freesound.org/s/594639/ -- License: Attribution 4.0
+Paper Rustle: Papers Rustling by f4ngy -- https://freesound.org/s/240789/ -- License: Attribution 4.0
+Vase Clink: Clinking of glass by egnu -- https://freesound.org/s/748571/ -- License: Creative Commons 0
 
 Fonts:
 Pirata One
 Cormorant Garamond
-Playwrite US Trad
+Niconne
 Oswald Bold
-Grand Hotel
+Lobster Two
 Droid Serif
+Allerta Stencil
 Poppins ExtraLight
 
+Icons: 
+Flip Horizontal icon: <a href="https://www.flaticon.com/free-icons/horizontal-flip" title="horizontal flip icons">Horizontal flip icons created by th studio - Flaticon</a>
+Rotate Icon: <a href="https://www.flaticon.com/free-icons/refresh" title="refresh icons">Refresh icons created by Magnific - Flaticon</a>
 
 Made by a team of 3! 
 Elijah - Programmer, Music & Audio
