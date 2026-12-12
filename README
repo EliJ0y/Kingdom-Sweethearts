@@ -14,6 +14,10 @@ How to play:
 
 Repeat this loop from step 3 onwards for each level in a similar fashion
 
+WARNING! The bouquet making within the game is still under development, and the game logic at the gazebo has not been reworked yet.
+To actually progress and give Silvester the right items, you should still give him a trillium and a violet, rather than a bouquet.
+Sorry for the inconvenience!
+
 
 Built in Godot game engine with GDScript. Music made with virtual instruments in Bandlab. Fonts and sound effects and a few icons were found free online. 
 SFX:
