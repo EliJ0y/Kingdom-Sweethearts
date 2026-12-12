@@ -57,7 +57,9 @@ func update_tips_board():
 		available_tips.erase(first_tip)
 		var second_tip = available_tips.pick_random()
 		$"Quest 1/Label".text = tips_resource.tips[first_tip]
+		$"Quest 1/Label".add_theme_font_override("font", tips_resource.font_type)
 		$"Quest 2/Label".text = tips_resource.tips[second_tip]
+		$"Quest 2/Label".add_theme_font_override("font", tips_resource.font_type)
 
 func _on_see_more_tips_pressed() -> void:
 	update_tips_board()
